@@ -21,3 +21,5 @@ bazel_dep(name = "bazel_skylib", version = "1.8.2")
 # tomato_mdbook wraps rules_mdbook + stages the @brand mdBook theme.
 bazel_dep(name = "rules_mdbook", version = "0.3.1")
 bazel_dep(name = "brand", version = "0.2.0")
+
+bazel_dep(name = "rules_shell", version = "0.6.1", dev_dependency = True)

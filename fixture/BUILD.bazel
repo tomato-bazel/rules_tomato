@@ -11,3 +11,13 @@ sh_test(
     args = ["$(rootpath :book.tar.gz)"],
     data = [":book.tar.gz"],
 )
+
+filegroup(
+    name = "qualification",
+    srcs = [
+        ":book",
+        "//bazelrc:common.bazelrc",
+        "//bom:versions.json",
+        "//tomato:defs",
+    ],
+)

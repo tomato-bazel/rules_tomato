@@ -29,3 +29,11 @@ mdbook = use_extension("@rules_mdbook//mdbook:extensions.bzl", "mdbook", dev_dep
 use_repo(mdbook, "mdbook")
 
 register_toolchains("@mdbook//:mdbook_toolchain_def", dev_dependency = True)
+
+# Match the Python version used by the pinned Tomato Brand wheel lock.
+bazel_dep(name = "rules_python", version = "1.7.0", dev_dependency = True)
+python = use_extension("@rules_python//python/extensions:python.bzl", "python", dev_dependency = True)
+python.toolchain(
+    is_default = True,
+    python_version = "3.12",
+)

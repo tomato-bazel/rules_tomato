@@ -1,0 +1,23 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("//tomato:defs.bzl", "tomato_mdbook")
+
+tomato_mdbook(
+    name = "book",
+)
+
+sh_test(
+    name = "book_test",
+    srcs = ["book_test.sh"],
+    args = ["$(rootpath :book.tar.gz)"],
+    data = [":book.tar.gz"],
+)
+
+filegroup(
+    name = "qualification",
+    srcs = [
+        ":book",
+        "//bazelrc:common.bazelrc",
+        "//bom:versions.json",
+        "//tomato:defs",
+    ],
+)

@@ -20,4 +20,20 @@ module(
 bazel_dep(name = "bazel_skylib", version = "1.8.2")
 # tomato_mdbook wraps rules_mdbook + stages the @brand mdBook theme.
 bazel_dep(name = "rules_mdbook", version = "0.3.1")
-bazel_dep(name = "brand", version = "0.2.0")
+bazel_dep(name = "tomato_brand", version = "0.0.1", repo_name = "brand")
+
+bazel_dep(name = "rules_shell", version = "0.6.1", dev_dependency = True)
+
+# Register the toolchain used by the qualification fixture.
+mdbook = use_extension("@rules_mdbook//mdbook:extensions.bzl", "mdbook", dev_dependency = True)
+use_repo(mdbook, "mdbook")
+
+register_toolchains("@mdbook//:mdbook_toolchain_def", dev_dependency = True)
+
+# Match the Python version used by the pinned Tomato Brand wheel lock.
+bazel_dep(name = "rules_python", version = "1.7.0", dev_dependency = True)
+python = use_extension("@rules_python//python/extensions:python.bzl", "python", dev_dependency = True)
+python.toolchain(
+    is_default = True,
+    python_version = "3.12",
+)

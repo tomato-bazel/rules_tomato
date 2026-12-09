@@ -24,7 +24,7 @@ _BRAND_THEME = {
     "favicon.svg": "theme/favicon.svg",
 }
 
-def tomato_mdbook(name, book_toml = "book.toml", srcs = None, theme = "@brand//mdbook:theme", out = None, **kwargs):
+def tomato_mdbook(name, book_toml = "book.toml", srcs = None, theme = Label("@brand//mdbook:theme"), out = None, **kwargs):
     """A brand-themed mdBook.
 
     Args:

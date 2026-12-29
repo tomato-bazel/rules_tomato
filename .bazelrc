@@ -6,3 +6,6 @@ common --credential_helper=%workspace%/tools/credhelper/fastverk-cred-helper
 common --repo_env=GITHUB_TOKEN
 common --repo_env=GH_TOKEN
 test --test_output=errors
+
+# Docs need protoc. Take the released binary instead of compiling it for minutes.
+build --@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc=true

@@ -1,16 +1,22 @@
-name: BOM registry validation
+name: ci
 
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  rules:
+    uses: tomato-bazel/setup-tbzl/.github/workflows/rules-ci.yml@v1
+
   registry:
     runs-on: ubuntu-24.04
     steps:
@@ -19,3 +25,13 @@ jobs:
           persist-credentials: false
       - name: Verify every BOM version is published
         run: python3 bom/check_versions.py
+
+  gate:
+    name: rules gate
+    if: always()
+    needs: [rules, registry]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: tomato-bazel/setup-tbzl/gate@v1
+        with:
+          needs: ${{ toJSON(needs) }}
